@@ -1,0 +1,48 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Murderers VS Sheriffs DUELS",
+    LoadingTitle = "plottin",
+    LoadingSubtitle = "Made by him",
+    ConfigurationSaving = {
+        Enabled = false,
+    },
+    Theme = "Amethyst"
+})
+
+local CombatTab = Window:CreateTab("Combat", 4483362458)
+
+local HitboxSizeValue = 2
+
+local function updateHitboxes(size)
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player ~= game.Players.LocalPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            local hrp = player.Character.HumanoidRootPart
+            hrp.Size = Vector3.new(size, size, size)
+            hrp.Transparency = 0.7
+            hrp.Material = Enum.Material.Neon
+            hrp.Color = Color3.fromRGB(0, 0, 0)
+            hrp.CanCollide = false
+        end
+    end
+end
+
+CombatTab:CreateSlider({
+    Name = "Hitbox",
+    Range = {1, 90},
+    Increment = 1,
+    Suffix = "Size",
+    CurrentValue = 2,
+    Flag = "HitboxSlider",
+    Callback = function(Value)
+        HitboxSizeValue = Value
+        updateHitboxes(Value)
+    end,
+})
+
+task.spawn(function()
+    while true do
+        updateHitboxes(HitboxSizeValue)
+        task.wait(0.5)
+    end
+end)
